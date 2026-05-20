@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastAPI User Management</title>
+
+  <!-- Tailwind CSS CDN for quick development -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui"]
+          },
+          boxShadow: {
+            soft: "0 18px 50px rgba(15, 23, 42, 0.08)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="mb-8 rounded-3xl bg-gradient-to-r from-slate-900 to-slate-700 p-8 text-white shadow-soft">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-orange-300">FastAPI + SQLite</p>
+          <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">User Management Dashboard</h1>
+          <p class="mt-3 max-w-2xl text-slate-200">Create, view, update, and delete users from your FastAPI backend.</p>
+        </div>
+        <button id="refreshBtn" class="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-orange-50">
+          Refresh Users
+        </button>
+      </div>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <!-- Form Card -->
+      <div class="rounded-3xl bg-white p-6 shadow-soft">
+        <div class="mb-5">
+          <h2 id="formTitle" class="text-xl font-bold">Add New User</h2>
+          <p class="mt-1 text-sm text-slate-500">Fill in the form and save user information.</p>
+        </div>
+
+        <form id="userForm" class="space-y-4">
+          <input type="hidden" id="userId" />
+
+          <div>
+            <label for="name" class="mb-2 block text-sm font-medium text-slate-700">Name</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter user name"
+              required
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-100"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="mb-2 block text-sm font-medium text-slate-700">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter email address"
+              required
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-100"
+            />
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button
+              type="submit"
+              id="submitBtn"
+              class="flex-1 rounded-2xl bg-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700"
+            >
+              Save User
+            </button>
+            <button
+              type="button"
+              id="cancelBtn"
+              class="hidden rounded-2xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+
+        <div id="message" class="mt-5 hidden rounded-2xl px-4 py-3 text-sm"></div>
+      </div>
+
+      <!-- Users Table Card -->
+      <div class="rounded-3xl bg-white p-6 shadow-soft">
+        <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Users List</h2>
+            <p class="mt-1 text-sm text-slate-500">All users saved in your SQLite database.</p>
+          </div>
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search name or email..."
+              class="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-100 sm:w-72"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-100">
+          <table class="min-w-full divide-y divide-slate-100">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">Email</th>
+                <th class="px-4 py-3 text-right text-xs font-bold uppercase tracking-wider text-slate-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody" class="divide-y divide-slate-100 bg-white">
+              <tr>
+                <td colspan="4" class="px-4 py-8 text-center text-sm text-slate-500">Loading users...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
